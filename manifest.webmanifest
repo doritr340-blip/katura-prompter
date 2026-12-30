@@ -1,0 +1,17 @@
+{
+  "name": "הפרומפטר של קטורה",
+  "short_name": "פרומפטר",
+  "description": "בוחרים סרטון ומצלמים כשהטקסט רץ ליד העדשה.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F2E6",
+  "theme_color": "#F7F2E6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E6">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="פרומפטר">
+<title>הפרומפטר של קטורה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/heebo-hebrew-400.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(fonts/heebo-hebrew-500.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(fonts/heebo-hebrew-700.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/heebo-hebrew-800.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/heebo-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(fonts/heebo-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(fonts/heebo-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/heebo-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cream:#F7F2E6;--peri:#9A6E4B;--peri-d:#7A5335;--coral:#E0B48C;--ink:#3A3732;--muted:#6E685E;--ok:#3f9c72;--rec:#E5484D;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--cream)}
+body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* מסך הטקסט */
+.wrap{max-width:640px;margin:0 auto;padding:calc(14px + var(--st)) 16px calc(112px + var(--sb))}
+.brand{display:flex;align-items:center;gap:12px;margin:6px 2px 14px}
+.brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 6px 14px rgba(122,83,53,.25);flex:none}
+.brand h1{font-size:21px;font-weight:800;margin:0;line-height:1.2}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
+.ta{display:block;width:100%;height:calc(100vh - 430px);height:calc(100dvh - 430px);min-height:240px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #e2d8c6,0 8px 22px rgba(154,110,75,.10);font-size:18px;line-height:1.7;padding:14px 16px;outline:none;color:var(--ink);resize:none}
+.ta:focus{box-shadow:inset 0 0 0 2px var(--peri)}
+.tools{display:flex;align-items:center;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.tools .count{margin-inline-start:auto;font-size:14px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);margin:10px 4px 0;line-height:1.55}
+.brand .inst{margin-inline-start:auto;flex:none}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + var(--sb));background:linear-gradient(rgba(247,242,230,0),var(--cream) 40%);display:flex;justify-content:center;z-index:5}
+.btn{min-height:52px;border-radius:999px;padding:0 24px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:22px;height:22px}
+.btn.primary{background:var(--peri);color:#fff;box-shadow:0 10px 22px rgba(122,83,53,.3)}
+.btn.ghost{background:#fff;color:var(--peri-d);box-shadow:inset 0 0 0 1.5px var(--peri)}
+.btn.soft{background:rgba(154,110,75,.13);color:var(--peri-d)}
+.btn.wide{width:100%;max-width:440px}
+.btn.sm{min-height:40px;font-size:15px;padding:0 16px}
+.btn[aria-disabled="true"]{opacity:.5;box-shadow:none}
+
+/* מסך הצילום */
+.pv{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation;z-index:10}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#15151d;transform:scaleX(-1)}
+.panel{position:absolute;top:0;left:0;right:0;height:var(--ph,40vh);z-index:2;background:linear-gradient(to bottom,rgba(12,12,24,.5) 0,rgba(12,12,24,.43) 80%,rgba(12,12,24,0) 100%)}
+.pv.land .panel{bottom:0;height:auto;width:var(--pw,44vw)}
+.pv.lens-left .panel{left:0;right:auto;background:linear-gradient(to right,rgba(12,12,24,.52) 0,rgba(12,12,24,.45) 84%,rgba(12,12,24,0) 100%)}
+.pv.lens-right .panel{right:0;left:auto;background:linear-gradient(to left,rgba(12,12,24,.52) 0,rgba(12,12,24,.45) 84%,rgba(12,12,24,0) 100%)}
+.vp{position:absolute;top:var(--st);left:0;right:0;bottom:0;overflow:hidden;touch-action:none;cursor:grab;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.32) calc(var(--rl,90px) - var(--lh,48px)*.55),#000 calc(var(--rl,90px) + var(--lh,48px)*.1),#000 86%,transparent 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.32) calc(var(--rl,90px) - var(--lh,48px)*.55),#000 calc(var(--rl,90px) + var(--lh,48px)*.1),#000 86%,transparent 100%)}
+.pv.land .vp{bottom:var(--sb)}
+.pv.lens-left .vp{left:var(--sl)}.pv.lens-right .vp{right:var(--sr)}
+.ptext{position:absolute;top:0;left:0;right:0;margin:0 auto;width:var(--tw,90%);padding:var(--rl,90px) 0 var(--pb,200px);font-size:var(--fs,34px);line-height:1.42;font-weight:700;text-align:right;will-change:transform;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.ptext .gap{height:.5em}.ptext .gap+.gap{display:none}
+.ptext .end{color:rgba(255,255,255,.5);font-size:.55em;text-align:center;margin-top:1em}
+.marker{position:absolute;right:3px;top:calc(var(--st) + var(--rl,90px) + var(--lh,48px)/2);transform:translateY(-50%);width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-right:13px solid var(--coral);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none}
+.prog{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--peri);transform-origin:right center;transform:scaleX(0)}
+.pv.land .prog{bottom:calc(8px + var(--sb))}
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 12px calc(14px + var(--sb));display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5))}
+.pv.lens-left .hud{left:var(--pw,44vw);right:0}.pv.lens-right .hud{right:var(--pw,44vw);left:0}
+.status{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:rgba(18,18,30,.55);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.status svg{width:16px;height:16px}
+.rdot{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.meter{width:44px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.meter i{display:block;height:100%;background:#7ee2a8;transform-origin:right center;transform:scaleX(0)}
+.adjust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;height:44px;border-radius:999px;background:rgba(18,18,30,.55);padding:0 2px}
+.stepper button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700}
+.stepper button:active{background:rgba(255,255,255,.16)}
+.stepper span{min-width:72px;text-align:center;font-size:14.5px;font-weight:700;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:center;gap:16px}
+.round{width:50px;height:50px;border-radius:50%;background:rgba(18,18,30,.55);display:grid;place-items:center;color:#fff}
+.round:active{background:rgba(255,255,255,.22)}
+.rec{width:76px;height:76px;border-radius:50%;box-shadow:inset 0 0 0 4px #fff;display:grid;place-items:center}
+.rec i{width:56px;height:56px;border-radius:50%;background:var(--rec);transition:all .2s}
+.rec.on i{width:28px;height:28px;border-radius:7px}
+.rec.arming i{animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(.84);opacity:.7}}
+.pv.recording .hide-rec{visibility:hidden}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;z-index:6;font-size:140px;font-weight:800;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6);pointer-events:none}
+.countdown b{display:block;animation:cd .9s ease-out both}
+@keyframes cd{from{transform:scale(1.4);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:1}}
+.cammsg{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:8;background:var(--cream);color:var(--ink);border-radius:22px;padding:20px;max-width:440px;margin:0 auto;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.cammsg h3{margin:0 0 8px;font-size:19px;font-weight:800}
+.cammsg p{margin:0 0 14px;line-height:1.6;font-size:15px;color:#55504a}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{flex:1;padding:0 14px}
+.sheet{position:absolute;inset:0;z-index:9;background:rgba(10,10,20,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet-c{width:100%;max-width:560px;max-height:92%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:18px 20px calc(20px + var(--sb))}
+.pv.land .sheet{align-items:center}.pv.land .sheet-c{border-radius:22px;max-height:96%}
+.sheet video{width:100%;max-height:48vh;border-radius:16px;background:#000;display:block}
+.pv.land .sheet video{max-height:52vh}
+.rmeta{font-size:15px;font-weight:700;margin:10px 2px 14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.note{font-size:14px;color:var(--ok);margin:10px 2px 0;line-height:1.5;font-weight:600}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(10,10,20,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg-c{background:var(--cream);color:var(--ink);border-radius:22px;padding:20px;max-width:380px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.dlg-c h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.dlg-c p{margin:0 0 16px;color:#55504a;line-height:1.55}
+.dlg-c .acts{flex-direction:column}
+.toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translate(-50%,16px);opacity:0;z-index:60;background:rgba(58,55,50,.95);color:#fff;font-size:15px;font-weight:600;padding:10px 16px;border-radius:14px;width:max-content;max-width:min(92vw,460px);text-align:center;line-height:1.45;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.in-pv .toast{bottom:auto;top:50%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tab{min-height:42px;padding:0 14px;border-radius:999px;background:#fff;color:var(--peri-d);font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1.5px #dccbb4}
+.tab[aria-pressed="true"]{background:var(--peri);color:#fff;box-shadow:none}
+.help{display:inline-block;margin:12px 4px 0;font-size:15px;font-weight:700;color:var(--peri-d)}
+</style>
+</head>
+<body>
+
+<!-- הטקסט -->
+<section id="homeView">
+  <div class="wrap">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="">
+      <div>
+        <h1>הפרומפטר של קטורה</h1>
+        <p>בוחרים סרטון ולוחצים ״לצילום״</p>
+      </div>
+      <button id="installBtn" class="btn ghost sm inst" type="button" hidden>התקנה</button>
+    </div>
+    <div id="tabs" class="tabs" role="group" aria-label="בחירת סרטון"></div>
+    <textarea id="txt" class="ta" placeholder="מדביקים כאן טקסט, או כותבים" aria-label="הטקסט לצילום"></textarea>
+    <div class="tools">
+      <button id="pasteBtn" class="btn soft sm" type="button"></button>
+      <button id="clearBtn" class="btn soft sm" type="button" hidden>ניקוי</button>
+      <span id="count" class="count"></span>
+    </div>
+    <a class="help" href="guide.html">איך מצלמים? הוראות עם תמונות</a>
+    <p id="startHint" class="hint" hidden>רוצה להתחיל מהאמצע? נוגעים בשורה שממנה מתחילים, ואז ״לצילום״.</p>
+    <p id="iosHint" class="hint" hidden>כדי לפתוח את הפרומפטר מסמל במסך הבית: בספארי לוחצים על כפתור השיתוף, ואז על הוספה למסך הבית.</p>
+  </div>
+  <div class="dock"><button id="goBtn" class="btn primary wide" type="button"></button></div>
+</section>
+
+<!-- המצלמה -->
+<section id="camView" class="pv" hidden>
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="panel" class="panel">
+    <div id="vp" class="vp"><div id="ptext" class="ptext"></div></div>
+    <i class="marker"></i>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+  <div id="countdown" class="countdown" hidden></div>
+  <div id="hud" class="hud">
+    <div class="status"><span class="rdot" id="rdot" hidden></span><span id="stIc"></span><span id="stTime" hidden>0:00</span><span class="meter" id="meterBox"><i id="meter"></i></span></div>
+    <div class="adjust">
+      <div class="stepper"><button type="button" data-step="fs-" aria-label="הקטנת הטקסט">−</button><span>גודל <b id="fsVal"></b></span><button type="button" data-step="fs+" aria-label="הגדלת הטקסט">+</button></div>
+      <div class="stepper"><button type="button" data-step="sp-" aria-label="האטה">−</button><span>מהירות <b id="spVal"></b></span><button type="button" data-step="sp+" aria-label="האצה">+</button></div>
+    </div>
+    <div class="row">
+      <button id="pBack" class="round hide-rec" type="button" aria-label="חזרה לטקסט"></button>
+      <button id="pRestart" class="round" type="button" aria-label="חזרה לנקודת ההתחלה"></button>
+      <button id="pRec" class="rec" type="button" aria-label="הקלטה"><i></i></button>
+      <button id="pPlay" class="round" type="button" aria-label="הפעלת הגלילה"></button>
+      <button id="pSide" class="round hide-rec" type="button" aria-label="העברת הטקסט לצד השני" hidden></button>
+    </div>
+  </div>
+  <div id="camMsg" class="cammsg" hidden>
+    <h3 id="cmTitle"></h3>
+    <p id="cmText"></p>
+    <div class="acts">
+      <button id="cmRetry" class="btn primary sm" type="button">ניסיון נוסף</button>
+      <button id="cmBack" class="btn ghost sm" type="button">חזרה</button>
+    </div>
+  </div>
+  <div id="review" class="sheet" hidden>
+    <div class="sheet-c" role="dialog" aria-label="הטייק שצולם">
+      <video id="takeVideo" playsinline controls preload="metadata"></video>
+      <p class="rmeta" id="rvMeta"></p>
+      <div class="stack">
+        <button id="rvSave" class="btn primary" type="button"></button>
+        <button id="rvShare" class="btn ghost" type="button"></button>
+        <button id="rvRetake" class="btn soft" type="button">עוד טייק</button>
+      </div>
+      <p class="note" id="rvNote" hidden></p>
+    </div>
+  </div>
+</section>
+
+<div id="dlg" class="dlg" hidden>
+  <div class="dlg-c" role="alertdialog" aria-labelledby="dlgT">
+    <h3 id="dlgT"></h3>
+    <p id="dlgP"></p>
+    <div class="acts"><button id="dlgOk" class="btn primary sm" type="button"></button><button id="dlgNo" class="btn ghost sm" type="button"></button></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- כלים ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const K_CUR = 'kp1.current', K_SET = 'kp1.settings', K_TIP = 'kp1.tip';
+let K_TEXT = '';
+
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>',
+  restart: '<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v5h5"/></svg>',
+  paste: '<svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v3H9z"/></svg>',
+  download: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><path d="M12 14V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>',
+  camera: '<svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.5l2-3h6l2 3h3.5V19h-17z"/><circle cx="12" cy="13.2" r="3.6"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  swap: '<svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>'
+};
+
+/* ---------- הגדרות וטקסט ---------- */
+const WPM = [0, 70, 85, 100, 110, 120, 130, 140, 155, 170, 190];
+let S = Object.assign({ fontSize: 34, speed: 3, flip: false }, store.get(K_SET, {}));
+const saveS = () => store.set(K_SET, S);
+const countWords = t => (String(t).trim().match(/\S+/g) || []).length;
+const clock = sec => { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+function durText(sec) {
+  const r = Math.round(sec / 5) * 5;
+  if (r < 60) return 'כ־' + Math.max(5, r) + ' שניות';
+  if (r === 60) return 'כדקה';
+  if (r % 60 === 0) return 'כ־' + (r / 60) + ' דקות';
+  return 'כ־' + clock(r) + ' דקות';
+}
+const wordsText = n => n === 1 ? 'מילה אחת' : n.toLocaleString('he-IL') + ' מילים';
+
+// כל סרטון שמור בנפרד. שינוי בטקסט נשמר רק בטלפון
+const VIDEOS = [
+  { id: 'open', name: 'פתיחה וסיום', text: [
+    'חזרתם להרגל שכבר עזבתם, מה אתם אומרים לעצמכם עכשיו?', '',
+    'גם אם היה לכם יום רע, וגם אם חזרתם לדפוס שכבר עזבתם, תזכרו שהדרך שבה אתם מדברים לעצמכם משנה.', '',
+    'חמלה עצמית היא לא לוותר על עצמכם, גם ביום כזה.'] },
+  { id: 'no', name: 'הלא', text: ['הנה, שוב חזרתי לזה', '', 'כל מה שעשיתי הלך לפח', '', 'פשוט אין לי כוח רצון', '', 'אם כבר חזרתי, אז כבר עד הסוף', '', 'עזבו, כנראה שזה מי שאני'] },
+  { id: 'yes', name: 'הכן', text: ['חזרתי לזה, וזה כואב לי', '', 'יום אחד לא מוחק את כל הדרך שעשיתי', '', 'היה לי קשה, אז חזרתי למה שמוכר לי', '', 'אפשר לעצור כאן, לא צריך לחכות ליום ראשון', '', 'זה משהו שקרה לי, זה לא מי שאני, ולא חייבים לעבור את זה לבד'] },
+  { id: 'coat', name: 'המעיל', text: [
+    'יש דפוסים שהם כמו מעיל, לבשנו אותם פעם כשהיה לנו קר, והם באמת שמרו עלינו.', '',
+    'רק שהחורף עבר, ואנחנו עדיין הולכים איתו, מזיעים, כבדים, ולא מבינים למה קשה לנו לנשום.', '',
+    'לא צריך לכעוס על המעיל, אפשר להגיד לו תודה, ולפתוח היום כפתור אחד.'] },
+  { id: 'house', name: 'הבית הישן', text: [
+    'לפעמים הרגליים לוקחות אותנו לבד למקום שכבר עזבנו, לאותה תגובה, לאותו הרגל, לאותו אדם.', '',
+    'זה לא כי טוב לנו שם, זה כי אנחנו מכירים שם כל פינה גם בחושך.', '',
+    'ובית חדש, גם כשהוא טוב לנו, מרגיש בהתחלה קצת זר. תנו לו זמן, גם הוא יהפוך לבית.'] },
+  { id: 'snow', name: 'כדור השלג', text: [
+    'כשהכול סוער בפנים, אנחנו רוצים לעשות משהו, מהר, רק שזה יעבור. וככל שמנערים יותר, רואים פחות.', '',
+    'אז לרגע אחד אל תתקנו כלום, תניחו יד על הלב, תנשמו, תנו לשלג לרדת.', '',
+    'מה שאתם מחפשים לא נעלם, הוא רק מחכה שיהיה קצת שקט.'] },
+  { id: 'free', name: 'טקסט חדש', text: [] }
+];
+let cur = VIDEOS.find(x => x.id === store.get(K_CUR, '')) || VIDEOS.find(x => x.id === 'coat');
+K_TEXT = 'kp1.text.' + cur.id;
+const textOf = x => store.get('kp1.text.' + x.id, x.text.join('\n'));
+let saved = textOf(cur);
+
+/* ---------- הודעות ---------- */
+let toastT = 0;
+function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
+function ask(title, text, okLabel, noLabel) {
+  return new Promise(resolve => {
+    const d = $('#dlg');
+    $('#dlgT').textContent = title; $('#dlgP').textContent = text;
+    $('#dlgOk').textContent = okLabel; $('#dlgNo').textContent = noLabel;
+    const done = v => { d.hidden = true; $('#dlgOk').onclick = $('#dlgNo').onclick = null; resolve(v); };
+    $('#dlgOk').onclick = () => done(true); $('#dlgNo').onclick = () => done(false);
+    d.hidden = false;
+  });
+}
+
+/* ---------- מסך הטקסט ---------- */
+const ta = $('#txt');
+ta.value = saved;
+$('#pasteBtn').innerHTML = ICON.paste + '<span>הדבקה</span>';
+$('#goBtn').innerHTML = ICON.camera + '<span>לצילום</span>';
+let saveT = 0;
+function refreshHome() {
+  const n = countWords(ta.value);
+  $('#count').textContent = n ? wordsText(n) + ' · ' + durText(n / WPM[S.speed] * 60) : '';
+  $('#clearBtn').hidden = !n;
+  $('#startHint').hidden = n < 15;
+  $('#goBtn').setAttribute('aria-disabled', n ? 'false' : 'true');
+}
+ta.addEventListener('input', () => { refreshHome(); clearTimeout(saveT); saveT = setTimeout(() => store.set(K_TEXT, ta.value), 300); });
+$('#pasteBtn').addEventListener('click', async () => {
+  let t = '';
+  try { t = await navigator.clipboard.readText(); } catch (e) { toast('אפשר להדביק בלחיצה ארוכה בתוך התיבה.'); ta.focus(); return; }
+  if (!t || !t.trim()) { toast('אין טקסט מועתק. מעתיקים את הטקסט ומנסים שוב.'); return; }
+  if (ta.value.trim() && !(await ask('להחליף את הטקסט?', 'הטקסט שכבר כתוב כאן יימחק, והטקסט שהעתקת ייכנס במקומו.', 'להחליף', 'ביטול'))) return;
+  ta.value = t.replace(/\r/g, ''); ta.setSelectionRange(0, 0); ta.scrollTop = 0;
+  store.set(K_TEXT, ta.value); refreshHome();
+});
+$('#clearBtn').addEventListener('click', async () => {
+  if (!(await ask('למחוק את כל הטקסט?', 'אי אפשר לשחזר אותו אחר כך.', 'למחוק', 'ביטול'))) return;
+  ta.value = ''; store.set(K_TEXT, ''); refreshHome();
+});
+function selectVideo(x) {
+  clearTimeout(saveT); store.set(K_TEXT, ta.value);
+  cur = x; K_TEXT = 'kp1.text.' + x.id; store.set(K_CUR, x.id);
+  ta.value = textOf(x); ta.setSelectionRange(0, 0); ta.scrollTop = 0; delete ta.dataset.touched;
+  drawTabs(); refreshHome();
+}
+function drawTabs() {
+  const box = $('#tabs'); box.textContent = '';
+  VIDEOS.forEach(x => { const b = el('button', 'tab', x.name); b.type = 'button'; b.setAttribute('aria-pressed', x === cur ? 'true' : 'false'); b.addEventListener('click', () => selectVideo(x)); box.append(b); });
+}
+drawTabs(); refreshHome();
+
+/* ---------- ניווט ---------- */
+let view = 'home';
+function show(name, push) {
+  $('#homeView').hidden = name !== 'home';
+  $('#camView').hidden = name !== 'cam';
+  view = name;
+  document.body.classList.toggle('in-pv', name === 'cam');
+  $('meta[name=theme-color]').setAttribute('content', name === 'cam' ? '#000000' : '#F7F2E6');
+  if (push) history.pushState({ v: name }, '');
+}
+history.replaceState({ v: 'home' }, '');
+window.addEventListener('popstate', e => {
+  const target = (e.state && e.state.v) || 'home';
+  if (view === 'cam' && target !== 'cam') {
+    if (rec && rec.state === 'recording') { history.pushState({ v: 'cam' }, ''); stopRec(); return; }
+    if (counting) { cancelCount = true; history.pushState({ v: 'cam' }, ''); return; }
+    if (!$('#review').hidden && take && !take.saved) {
+      history.pushState({ v: 'cam' }, '');
+      ask('הטייק הזה עוד לא נשמר', 'אם יוצאים עכשיו, הוא יימחק.', 'לצאת בלי לשמור', 'רגע, אשמור').then(ok => { if (ok) { take.saved = true; history.back(); } });
+      return;
+    }
+    closeCam();
+  }
+  show('home');
+});
+
+/* ---------- מעבר לצילום ---------- */
+let text = '', startOff = 0;
+$('#goBtn').addEventListener('click', () => {
+  const t = ta.value.replace(/\r/g, '');
+  if (!t.trim()) { toast('קודם מדביקים או כותבים טקסט.'); ta.focus(); return; }
+  store.set(K_TEXT, ta.value);
+  const caret = (document.activeElement === ta || ta.dataset.touched) ? ta.selectionStart : 0;
+  startOff = (caret > 0 && caret < t.trimEnd().length) ? t.lastIndexOf('\n', caret - 1) + 1 : 0;
+  ta.blur();
+  text = t;
+  enterFullscreen();
+  openCam();
+});
+['pointerdown', 'keydown', 'select'].forEach(ev => ta.addEventListener(ev, () => { ta.dataset.touched = '1'; }));
+
+function enterFullscreen() {
+  const d = document.documentElement;
+  if (!coarse || isStandalone() || document.fullscreenElement || !d.requestFullscreen) return;
+  try { d.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {}
+}
+function exitFullscreen() { try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {} }
+
+/* ---------- הפרומפטר ---------- */
+let stream = null, hasAudio = false;
+let playing = false, pos = 0, maxPos = 0, v = 0, vel = 0, nWords = 1, painted = -1, drag = null, rl = 0;
+let raf = 0, last = 0, lastClock = 0;
+let rec = null, recT0 = 0, take = null, takeNo = 0, counting = false, cancelCount = false;
+let actx = null, analyser = null, abuf = null, level = 0, wakeLock = null, aspectFixTried = false;
+const ptext = $('#ptext'), vp = $('#vp'), cam = $('#cam');
+$('#pBack').innerHTML = ICON.back; $('#pRestart').innerHTML = ICON.restart; $('#pSide').innerHTML = ICON.swap; $('#stIc').innerHTML = ICON.mic;
+
+function renderText(t) {
+  ptext.textContent = '';
+  let off = 0;
+  t.split('\n').forEach(line => {
+    const d = el('div', line.trim() ? 'ln' : 'gap', line.trim() || null);
+    d.dataset.off = off;
+    ptext.append(d);
+    off += line.length + 1;
+  });
+  ptext.append(el('div', 'end', 'סוף הטקסט'));
+  nWords = Math.max(1, countWords(t));
+}
+function startPos() {
+  if (!startOff) return 0;
+  let target = null;
+  for (const d of ptext.children) { if (d.dataset.off == null) continue; if (+d.dataset.off <= startOff) target = d; else break; }
+  return target ? clamp(target.offsetTop - rl, 0, maxPos) : 0;
+}
+function startLine() {
+  const lines = text.slice(startOff).split('\n').map(x => x.trim()).filter(Boolean);
+  return lines.length ? lines[0] : '';
+}
+
+async function openCam() {
+  takeNo = 0; take = null;
+  show('cam', true);
+  renderText(text);
+  vel = 0; setPlaying(false); setRecUI(false);
+  $('#camMsg').hidden = true; $('#review').hidden = true;
+  layout();
+  pos = startPos(); painted = -1; paint();
+  startLoop();
+  lockScreen();
+  if (!store.get(K_TIP, false)) { store.set(K_TIP, true); setTimeout(() => toast('נגיעה בטקסט עוצרת וממשיכה. גרירה מזיזה אותו.', 4200), 500); }
+  await startCamera();
+}
+function closeCam() {
+  setPlaying(false); cancelCount = true;
+  if (rec && rec.state !== 'inactive') { try { rec.onstop = null; rec.stop(); } catch (e) {} }
+  rec = null;
+  stopStream(); stopMeter(); stopLoop(); releaseWake(); exitFullscreen();
+  if (take) { try { URL.revokeObjectURL(take.url); } catch (e) {} take = null; }
+  ['#review', '#camMsg', '#countdown'].forEach(s => { $(s).hidden = true; });
+  $('#takeVideo').removeAttribute('src');
+}
+
+const probe = el('div'); probe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+document.body.append(probe);
+function safe() { const c = getComputedStyle(probe); return { t: parseFloat(c.paddingTop) || 0, b: parseFloat(c.paddingBottom) || 0 }; }
+function lensSide() {
+  let ang = 90;
+  if (screen.orientation && typeof screen.orientation.angle === 'number') ang = screen.orientation.angle;
+  else if (typeof window.orientation === 'number') ang = window.orientation;
+  let side = (ang === 270 || ang === -90) ? 'right' : 'left';
+  if (S.flip) side = side === 'left' ? 'right' : 'left';
+  return side;
+}
+function layout() {
+  if (view !== 'cam') return;
+  const pv = $('#camView');
+  const W = window.innerWidth, H = window.innerHeight, land = W > H, sf = safe();
+  const side = land ? lensSide() : null;
+  pv.classList.toggle('land', land);
+  pv.classList.toggle('lens-left', side === 'left');
+  pv.classList.toggle('lens-right', side === 'right');
+  $('#pSide').hidden = !land;
+  pv.style.setProperty('--fs', S.fontSize + 'px');
+  let vpH;
+  if (land) { pv.style.setProperty('--pw', Math.round(W * 0.44) + 'px'); pv.style.setProperty('--tw', '92%'); vpH = H - sf.t - sf.b; }
+  else { const ph = Math.round(H * 0.40); pv.style.setProperty('--ph', ph + 'px'); pv.style.setProperty('--tw', '90%'); vpH = ph - sf.t; }
+  const lh = Math.round(S.fontSize * 1.42);
+  rl = land ? Math.round(vpH * 0.38) : Math.round(Math.max(lh * 0.9, vpH * 0.22));
+  const pb = Math.max(0, vpH - rl - lh);
+  pv.style.setProperty('--lh', lh + 'px'); pv.style.setProperty('--rl', rl + 'px'); pv.style.setProperty('--pb', pb + 'px');
+  const frac = maxPos > 0 ? pos / maxPos : 0;
+  const chH = ptext.scrollHeight;
+  maxPos = Math.max(0, chH - vpH);
+  v = Math.max(1, chH - rl - pb) / nWords * (WPM[S.speed] / 60);
+  pos = clamp(frac * maxPos, 0, maxPos);
+  $('#fsVal').textContent = S.fontSize; $('#spVal').textContent = S.speed;
+  painted = -1; paint();
+}
+function paint() {
+  if (pos === painted) return;
+  ptext.style.transform = 'translate3d(0,' + (-pos).toFixed(2) + 'px,0)';
+  $('#prog').style.transform = 'scaleX(' + (maxPos ? (pos / maxPos).toFixed(4) : 0) + ')';
+  painted = pos;
+}
+function setPlaying(on) {
+  playing = !!on;
+  if (playing && pos >= maxPos - 0.5) pos = startPos();
+  const b = $('#pPlay');
+  b.innerHTML = playing ? ICON.pause : ICON.play;
+  b.setAttribute('aria-label', playing ? 'עצירת הגלילה' : 'הפעלת הגלילה');
+}
+function startLoop() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+function stopLoop() { cancelAnimationFrame(raf); raf = 0; }
+function tick(t) {
+  raf = requestAnimationFrame(tick);
+  const dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
+  if (!drag) {
+    if (playing) pos += v * dt;
+    if (Math.abs(vel) > 15) { pos += vel * dt; vel *= Math.exp(-3.2 * dt); } else vel = 0;
+    if (pos <= 0) { pos = 0; vel = 0; }
+    if (pos >= maxPos) { pos = maxPos; vel = 0; if (playing) setPlaying(false); }
+  }
+  paint();
+  if (analyser) meterTick();
+  if (rec && rec.state === 'recording' && t - lastClock > 250) { lastClock = t; $('#stTime').textContent = clock((performance.now() - recT0) / 1000); }
+}
+
+/* גרירה, תנופה ונגיעה בטקסט */
+vp.addEventListener('pointerdown', e => {
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  vel = 0;
+  drag = { id: e.pointerId, y: e.clientY, p: pos, moved: false, s: [[performance.now(), e.clientY]] };
+  try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+});
+vp.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dy = e.clientY - drag.y;
+  if (!drag.moved && Math.abs(dy) > 8) drag.moved = true;
+  drag.s.push([performance.now(), e.clientY]); if (drag.s.length > 6) drag.s.shift();
+  if (drag.moved) { pos = clamp(drag.p - dy, 0, maxPos); paint(); }
+});
+const endDrag = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.moved) { if (e.type === 'pointerup') setPlaying(!playing); return; }
+  const now = performance.now(), s = d.s.filter(x => now - x[0] < 120);
+  if (s.length > 1) { const a = s[0], b = s[s.length - 1]; const sp = -(b[1] - a[1]) / Math.max(1, b[0] - a[0]) * 1000; if (Math.abs(sp) > 300) vel = clamp(sp, -6000, 6000); }
+};
+vp.addEventListener('pointerup', endDrag);
+vp.addEventListener('pointercancel', endDrag);
+vp.addEventListener('wheel', e => { e.preventDefault(); pos = clamp(pos + e.deltaY, 0, maxPos); paint(); }, { passive: false });
+
+$('#pPlay').addEventListener('click', () => setPlaying(!playing));
+$('#pRestart').addEventListener('click', () => {
+  const sp = startPos();
+  vel = 0; pos = Math.abs(pos - sp) < 2 ? 0 : sp; paint();
+  if (!(rec && rec.state === 'recording')) setPlaying(false);
+});
+$('#pBack').addEventListener('click', () => history.back());
+$('#pSide').addEventListener('click', () => { S.flip = !S.flip; saveS(); layout(); });
+$$('[data-step]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.step;
+  if (k === 'fs+') S.fontSize = clamp(S.fontSize + 2, 20, 72);
+  if (k === 'fs-') S.fontSize = clamp(S.fontSize - 2, 20, 72);
+  if (k === 'sp+') S.speed = clamp(S.speed + 1, 1, 10);
+  if (k === 'sp-') S.speed = clamp(S.speed - 1, 1, 10);
+  saveS(); layout();
+}));
+document.addEventListener('keydown', e => {
+  if (view !== 'cam' || !$('#review').hidden || !$('#dlg').hidden) return;
+  if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'ArrowDown') { pos = clamp(pos + 40, 0, maxPos); paint(); }
+  else if (e.key === 'ArrowUp') { pos = clamp(pos - 40, 0, maxPos); paint(); }
+});
+
+let resizeT = 0;
+function onResize() { if (view !== 'cam') return; layout(); clearTimeout(resizeT); resizeT = setTimeout(verifyAspect, 1000); }
+window.addEventListener('resize', onResize);
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', () => setTimeout(onResize, 80));
+function verifyAspect() {
+  if (!stream || !cam.videoWidth || !coarse || (rec && rec.state === 'recording')) return;
+  const land = window.innerWidth > window.innerHeight, vland = cam.videoWidth > cam.videoHeight;
+  if (vland !== land && !aspectFixTried) { aspectFixTried = true; startCamera(); }
+}
+
+/* ---------- מצלמה ---------- */
+function stopStream() { if (stream) stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); stream = null; cam.srcObject = null; }
+function camMsg(kind) {
+  const M = {
+    denied: ['אין גישה למצלמה', 'כדי לצלם צריך לאשר לפרומפטר גישה למצלמה ולמיקרופון. אם לא הופיעה בקשה, נוגעים בסמל שליד הכתובת בדפדפן, מאשרים מצלמה ומיקרופון, ואז ״ניסיון נוסף״.'],
+    busy: ['המצלמה תפוסה', 'אולי היא פתוחה באפליקציה אחרת. סוגרים אותה ונוגעים ב״ניסיון נוסף״.'],
+    notfound: ['לא נמצאה מצלמה', 'במכשיר הזה אין מצלמה שהדפדפן יכול לפתוח.'],
+    noapi: ['הדפדפן לא פותח את המצלמה', 'כדאי לפתוח את הקישור בכרום או בספארי.'],
+    insecure: ['צריך כתובת מאובטחת', 'המצלמה נפתחת רק בכתובת שמתחילה ב־https.'],
+    ended: ['המצלמה נסגרה', 'נוגעים ב״ניסיון נוסף״ כדי לפתוח אותה שוב.'],
+    other: ['המצלמה לא נפתחה', 'נוגעים ב״ניסיון נוסף״. אם זה חוזר, סוגרים את הדפדפן ופותחים מחדש.']
+  };
+  const m = M[kind] || M.other;
+  $('#cmTitle').textContent = m[0]; $('#cmText').textContent = m[1];
+  $('#cmRetry').hidden = kind === 'notfound' || kind === 'noapi' || kind === 'insecure';
+  $('#camMsg').hidden = false;
+}
+$('#cmRetry').addEventListener('click', () => { $('#camMsg').hidden = true; aspectFixTried = false; startCamera(); });
+$('#cmBack').addEventListener('click', () => history.back());
+
+async function startCamera() {
+  if (view !== 'cam') return;
+  stopStream(); stopMeter();
+  if (!window.isSecureContext) { camMsg('insecure'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camMsg('noapi'); return; }
+  const vid = { facingMode: 'user', width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } };
+  const aud = { echoCancellation: false, noiseSuppression: true, autoGainControl: true };
+  let s = null;
+  try { s = await navigator.mediaDevices.getUserMedia({ video: vid, audio: aud }); hasAudio = true; }
+  catch (e) {
+    if (e && e.name === 'OverconstrainedError') {
+      try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true }); hasAudio = true; } catch (e2) { e = e2; }
+    }
+    if (!s && e && e.name === 'NotAllowedError') {
+      try { s = await navigator.mediaDevices.getUserMedia({ video: vid }); hasAudio = false; toast('אין גישה למיקרופון, אז הסרטון יוקלט בלי קול.', 4200); } catch (e3) { e = e3; }
+    }
+    if (!s) {
+      const n = e && e.name;
+      camMsg(n === 'NotAllowedError' || n === 'SecurityError' ? 'denied' : n === 'NotReadableError' || n === 'AbortError' ? 'busy' : n === 'NotFoundError' ? 'notfound' : 'other');
+      return;
+    }
+  }
+  if (view !== 'cam') { s.getTracks().forEach(t => t.stop()); return; }
+  stream = s;
+  cam.srcObject = s;
+  try { await cam.play(); } catch (e) {}
+  const vt = s.getVideoTracks()[0];
+  if (vt) vt.addEventListener('ended', () => { if (view === 'cam' && stream === s) camMsg('ended'); });
+  $('#meterBox').hidden = !hasAudio;
+  if (hasAudio) startMeter();
+}
+
+/* מד עוצמה של המיקרופון */
+function startMeter() {
+  stopMeter();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC || !stream) return;
+    actx = new AC();
+    const src = actx.createMediaStreamSource(stream);
+    analyser = actx.createAnalyser(); analyser.fftSize = 1024;
+    src.connect(analyser); abuf = new Uint8Array(analyser.fftSize);
+    if (actx.state === 'suspended') actx.resume().catch(() => {});
+  } catch (e) { analyser = null; }
+}
+function stopMeter() { analyser = null; if (actx) { try { actx.close(); } catch (e) {} actx = null; } }
+function meterTick() {
+  analyser.getByteTimeDomainData(abuf);
+  let pk = 0; for (let i = 0; i < abuf.length; i += 4) { const a = Math.abs(abuf[i] - 128); if (a > pk) pk = a; }
+  level = Math.max(pk / 64, level * 0.9);
+  $('#meter').style.transform = 'scaleX(' + Math.min(1, level).toFixed(3) + ')';
+}
+
+/* המסך לא נכבה */
+async function lockScreen() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (rec && rec.state === 'recording') stopRec(); setPlaying(false); }
+  else if (view === 'cam') { lockScreen(); if (actx && actx.state === 'suspended') actx.resume().catch(() => {}); }
+});
+
+/* ---------- הקלטה ---------- */
+function pickMime() {
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  const list = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.4D401F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4;codecs=avc1,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+  return '';
+}
+// הקלטה ארוכה נכתבת ישר לזיכרון של הטלפון, ולא נשמרת כולה בזיכרון של הדפדפן
+async function makeSink() {
+  if (navigator.storage && navigator.storage.getDirectory) {
+    try {
+      const dir = await navigator.storage.getDirectory();
+      try { for await (const name of dir.keys()) { if (name.startsWith('take-')) { try { await dir.removeEntry(name); } catch (e) {} } } } catch (e) {}
+      const fh = await dir.getFileHandle('take-' + Date.now(), { create: true });
+      const ws = await fh.createWritable();
+      let q = Promise.resolve(), failed = false;
+      return {
+        push(b) { q = q.then(() => ws.write(b)).catch(() => { failed = true; }); },
+        async finish(type) { await q; try { await ws.close(); } catch (e) { failed = true; } if (failed) throw new Error('write'); const f = await fh.getFile(); return new Blob([f], { type }); }
+      };
+    } catch (e) {}
+  }
+  const parts = [];
+  return { push(b) { parts.push(b); }, async finish(type) { return new Blob(parts, { type }); } };
+}
+function setRecUI(on) {
+  const b = $('#pRec');
+  b.classList.toggle('on', on); b.classList.remove('arming');
+  b.setAttribute('aria-label', on ? 'עצירת ההקלטה' : 'הקלטה');
+  $('#camView').classList.toggle('recording', on);
+  $('#rdot').hidden = !on; $('#stTime').hidden = !on; $('#stIc').hidden = on;
+  if (on) $('#stTime').textContent = '0:00';
+}
+async function countdown(n) {
+  counting = true; cancelCount = false;
+  const box = $('#countdown'); box.hidden = false; $('#pRec').classList.add('arming');
+  for (let i = n; i > 0; i--) {
+    box.innerHTML = '<b>' + i + '</b>';
+    for (let k = 0; k < 10; k++) { await sleep(100); if (cancelCount || view !== 'cam') { counting = false; box.hidden = true; $('#pRec').classList.remove('arming'); return false; } }
+  }
+  counting = false; box.hidden = true; $('#pRec').classList.remove('arming');
+  return true;
+}
+$('#pRec').addEventListener('click', async () => {
+  if (counting) { cancelCount = true; return; }
+  if (rec && rec.state === 'recording') { stopRec(); return; }
+  if (!window.MediaRecorder) { toast('הדפדפן הזה לא יודע להקליט וידאו. כדאי לנסות בכרום.'); return; }
+  if (!stream) { toast('המצלמה עוד לא מוכנה.'); return; }
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  if (pos >= maxPos - 1) { pos = startPos(); paint(); }
+  setPlaying(false); vel = 0;
+  const ok = await countdown(3);
+  if (!ok || !stream || view !== 'cam') return;
+  const mime = pickMime();
+  let r = null, sk = null;
+  try {
+    sk = await makeSink();
+    const opts = { videoBitsPerSecond: 7000000, audioBitsPerSecond: 128000 };
+    if (mime) opts.mimeType = mime;
+    try { r = new MediaRecorder(stream, opts); } catch (e) { r = new MediaRecorder(stream); }
+  } catch (e) { toast('לא הצלחתי להתחיל את ההקלטה.'); return; }
+  r.ondataavailable = ev => { if (ev.data && ev.data.size) sk.push(ev.data); };
+  r.onerror = () => { toast('ההקלטה נעצרה בגלל תקלה.'); try { r.stop(); } catch (e) {} };
+  r.onstop = () => finishRec(r, sk);
+  try { r.start(1000); } catch (e) { toast('לא הצלחתי להתחיל את ההקלטה.'); return; }
+  rec = r; recT0 = performance.now(); lastClock = 0;
+  setRecUI(true);
+  setPlaying(true);
+});
+function stopRec() { setPlaying(false); if (rec && rec.state !== 'inactive') { try { rec.stop(); } catch (e) {} } }
+async function finishRec(r, sk) {
+  const dur = (performance.now() - recT0) / 1000;
+  setRecUI(false);
+  const type = (r.mimeType || pickMime() || 'video/webm').split(';')[0];
+  let blob = null;
+  try { blob = await sk.finish(type); } catch (e) { blob = null; }
+  if (rec === r) rec = null;
+  if (view !== 'cam') return;
+  if (!blob || !blob.size) { toast('ההקלטה יצאה ריקה. כדאי לנסות שוב.'); return; }
+  if (take) { try { URL.revokeObjectURL(take.url); } catch (e) {} }
+  takeNo++;
+  take = { blob, url: URL.createObjectURL(blob), ext: /mp4/.test(type) ? 'mp4' : 'webm', type, dur, n: takeNo, saved: false };
+  openReview();
+}
+
+/* ---------- אחרי הצילום ---------- */
+function fileName() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const t = (cur.id === 'free' ? startLine() : cur.name).replace(/[\\/:*?"<>|״׳'…]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 40).trim() || 'סרטון';
+  return t + ' - טייק ' + take.n + ' - ' + p(d.getDate()) + '.' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + '-' + p(d.getMinutes()) + '.' + take.ext;
+}
+function takeFile() { return new File([take.blob], fileName(), { type: take.type }); }
+function canShare() { try { return !!(navigator.canShare && take && navigator.canShare({ files: [takeFile()] })); } catch (e) { return false; } }
+function note(t) { const n = $('#rvNote'); n.textContent = t; n.hidden = false; }
+function openReview() {
+  $('#rvMeta').textContent = 'טייק ' + take.n + ' · ' + clock(take.dur);
+  $('#takeVideo').src = take.url;
+  const share = canShare(), iosShare = isIOS && share;
+  $('#rvSave').innerHTML = (iosShare ? ICON.share : ICON.download) + '<span>שמירה בטלפון</span>';
+  $('#rvShare').innerHTML = ICON.share + '<span>שיתוף</span>';
+  $('#rvShare').hidden = !share || iosShare;
+  $('#rvNote').hidden = true;
+  $('#review').hidden = false;
+}
+async function shareTake() {
+  try { await navigator.share({ files: [takeFile()] }); take.saved = true; note('הסרטון נשלח ✓'); }
+  catch (e) { if (!e || e.name !== 'AbortError') toast('השיתוף לא הצליח. אפשר לנסות ״שמירה בטלפון״.'); }
+}
+$('#rvSave').addEventListener('click', () => {
+  if (!take) return;
+  if (isIOS && canShare()) { shareTake(); return; }
+  const a = document.createElement('a'); a.href = take.url; a.download = fileName(); a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+  take.saved = true;
+  note('הסרטון נשמר בטלפון, בתיקיית ההורדות ✓');
+});
+$('#rvShare').addEventListener('click', () => { if (take) shareTake(); });
+$('#rvRetake').addEventListener('click', async () => {
+  if (take && !take.saved && !(await ask('הטייק הזה עוד לא נשמר', 'אם ממשיכים, הוא יימחק.', 'להמשיך בלי לשמור', 'רגע, אשמור'))) return;
+  $('#review').hidden = true; $('#takeVideo').pause();
+  vel = 0; pos = startPos(); paint(); setPlaying(false);
+});
+
+/* ---------- התקנה ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
+$('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; $('#installBtn').hidden = true; });
+window.addEventListener('appinstalled', () => { $('#installBtn').hidden = true; });
+if (isIOS && !isStandalone()) $('#iosHint').hidden = false;
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (view === 'cam') layout(); });
+})();
+</script>
+</body>
+</html>
